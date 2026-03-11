@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+</head>
+<body>
+<h2>Book Appointment</h2>
+{% for doctor in doctors %}
+<p>Doctor: {{ doctor.name }}</p>
+<p>Specialization: {{ doctor.specialization }}</p>
+<form method="POST">
+{% csrf_token %}
+<label>Select Date:</label>
+<input type="date" name="date">
+<button type="submit">Confirm Appointment</button>
+{% endfor %}
+</form>
+</body>
+</html>

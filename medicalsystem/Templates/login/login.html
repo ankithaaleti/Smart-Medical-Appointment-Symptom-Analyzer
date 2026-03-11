@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <title>Login</title>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Smart Medical Analyzer</h2>
+    <p class="subtitle">Login to your account</p>
+<form method="POST">
+    {% csrf_token %}    
+    <select name="role">
+    <option value="user">User</option>
+    <option value="doctor">Doctor</option>
+    <option value="admin">Admin</option>
+    </select>   
+    <br><br>    
+    Email:
+    <input type="text" name="email">    
+    <br><br>    
+    Password:
+    <input type="password" name="password">    
+    <br><br>   
+    <button type="submit">Login</button>   
+    </form>
+    <br/>
+    <p class="register-link">
+        Don't have an account?
+        <a href="/register/">Register</a>
+    </p>
+    <p>{{error}}</p>
+</div>
+</body>
+</html>   

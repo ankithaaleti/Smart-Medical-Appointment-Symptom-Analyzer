@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Doctors</title>
+    </head>
+<body>
+<h2>{{ specialization }} Doctors</h2>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Hospital</th>
+<th>Action</th>
+</tr>
+
+{% for doctor in doctors %}
+
+<tr>
+<td>{{ doctor.name }}</td>
+<td>{{ doctor.hospital }}</td>
+<td>
+<a href="{% url 'bookappointment' doctor.id %}">
+<button>Book Appointment</button>
+</a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+</body>
+</html>

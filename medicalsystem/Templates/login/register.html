@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+<script>
+
+function toggleFields(){
+
+    var role = document.getElementById("role").value;
+
+    var userFields = document.getElementById("userFields");
+    var doctorFields = document.getElementById("doctorFields");
+
+    if(role === "user"){
+        userFields.style.display = "block";
+        doctorFields.style.display = "none";
+    }
+
+    else if(role === "doctor"){
+        userFields.style.display = "none";
+        doctorFields.style.display = "block";
+    }
+
+    else{
+        userFields.style.display = "none";
+        doctorFields.style.display = "none";
+    }
+
+}
+
+</script>
+
+</head>
+
+<body>
+<div class="register-container">
+
+<h2>Registration</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Select Role</label>
+
+<select name="role" id="role" onchange="toggleFields()">
+<option value="">Select</option>
+<option value="user">User</option>
+<option value="doctor">Doctor</option>
+<option value="admin">Admin</option>
+</select>
+
+<br><br>
+
+Name:
+<input type="text" name="name">
+
+<br><br>
+
+Email:
+<input type="email" name="email">
+
+<br><br>
+
+Password:
+<input type="password" name="password">
+
+<br><br>
+
+<!-- USER FIELDS -->
+
+<div id="userFields" style="display:none;">
+
+Age:
+<input type="number" name="age">
+
+<br><br>
+
+Gender:
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<br><br>
+
+</div>
+
+<!-- DOCTOR FIELD -->
+
+<div id="doctorFields" style="display:none;">
+
+Specialization:
+<input type="text" name="specialization">
+
+<br><br>
+Hospital:
+<input type="text" name="hospital">
+
+<br><br>
+
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+<p class="error">{{error}}</p>
+<p class="error">{{emailerror}}</p>
+</div>
+</body>
+</html>
